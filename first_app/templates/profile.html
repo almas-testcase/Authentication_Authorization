@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+ <p>Wellcome {{user.username}} to the profile page</p>
+
+ <!--Change user data form -->
+  {% if messages %}
+    {% for m in messages %}
+        <p style="text-decoration:underline;color:green">{{m}}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% load crispy_forms_tags %}
+  <form  method="POST" style="width:50%;margin:auto" novalidate>
+      {% csrf_token %}
+      <h2 class='mb-4'>Profile Page</h2>
+     <!-- {{form | crispy}}  -->
+      <!-- by_default help_texts golu soriye dilam -->
+      {% for fm in form %}
+        {{fm.label_tag}}
+        {{fm}}
+        {{fm.errors}}
+      {% endfor %}
+      
+      <button class="btn btn-primary mt-4">Change Data</button><br>
+  
+
+  <p class="mt-4 d-flex justify-content-center" style="gap: 2vh;"><a class="btn btn-danger" href="{% url 'change_pass'%}">Change your password</a>
+  <a class="btn btn-warning" href="{% url 'change_pass_without_old_pass'%}">change_pass_without_old_pass</a></p>
+
+  </form>
+
+{% endblock %}

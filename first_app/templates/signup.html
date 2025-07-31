@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  {% if messages %}
+    {% for m in messages %}
+        <p style="text-decoration:underline;color:green">{{m}}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% load crispy_forms_tags %}
+  <form  method="POST" style="width:50%;margin:auto" novalidate>
+      {% csrf_token %}
+      <h2 class='mb-4'>Signup Page</h2>
+    <!-- {{form | crispy}}  -->
+      <!-- by_default help_texts golu soriye dilam -->
+      {% for fm in form %}
+        {{fm.label_tag}}
+        {{fm}}
+        {{fm.errors}}
+      {% endfor %}
+      <button class="btn btn-primary mt-4">Submit</button><br>
+      <small>Already have an account <a href="{% url 'login'%}">login</a> </small>
+  </form>
+
+{% endblock %}

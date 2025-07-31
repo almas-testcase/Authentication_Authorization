@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+<h2 style="text-align:center;background-color:grey;padding:5px">Homepage</h2>
+<br>
+    {% if messages %}
+
+      {% for m in messages %}
+        <p style="text-decoration:underline;color:green">{{m}}</p>
+      {% endfor %}
+
+    {% endif %}
+
+    <h4 style="text-align:center;padding:5px">Welcome to the simple authentication project</h4>
+
+{% endblock %}

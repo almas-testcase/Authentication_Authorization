@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+
+   <form method='POST' style="width:50%;margin:auto">
+    <h2>Login</h2>
+       {% csrf_token %}
+       <!-- {% if form.non_field_errors %}
+        {% for er in form.non_field_errors %}
+          {{er}}
+        {% endfor %}
+        {% endif %} -->
+        {{form | crispy}}
+       <button class="btn btn-warning">Submit</button>
+   </form>
+
+{% endblock %}
